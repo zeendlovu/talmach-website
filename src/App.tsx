@@ -3,10 +3,91 @@ import {
   AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue,
   useScroll, useSpring, useTransform,
 } from "framer-motion";
-import { clients, contact, fleet, leaders, projects, services, stats, team, values } from "./data";
+import { clients, contact, fleet, leaders, productionManagement, projects, services, stats, supportingManagement, values, type Profile } from "./data";
 
 const usd = (n: number) => "US$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
 const initials = (n: string) => n.split(" ").map((p) => p[0]).join("");
+const businessUnits: { name: string; logo: string; status?: string }[] = [
+  { name: "Talmach Civils", logo: "/brand-units/talmach-civils.png" },
+  { name: "Talmach Properties", logo: "/brand-units/talmach-properties.png" },
+  { name: "Talmach AgroVentures", logo: "/brand-units/talmach-agroventures.png", status: "Coming Soon" },
+  { name: "Talmach Plant and Hire", logo: "/brand-units/talmach-plant-hire.png" },
+  { name: "Talmach Construction", logo: "/brand-units/talmach-construction.png" },
+];
+
+type GalleryPhoto = { src: string; alt: string; caption: string };
+type GalleryCollection = { title: string; photos: GalleryPhoto[] };
+
+const workGalleries: GalleryCollection[] = [
+  {
+    title: "Plant & equipment",
+    photos: [
+      { src: "/photos/p15_x241_1418x686.jpg", alt: "Talmach construction vehicles and plant on site", caption: "Construction fleet on site" },
+      { src: "/photos/p15_x244_719x399.jpg", alt: "Talmach backhoe loader beside a tipper truck", caption: "Backhoe loader and tipper" },
+      { src: "/photos/p15_x245_765x427.jpg", alt: "Road roller compacting a prepared surface", caption: "Road compaction" },
+      { src: "/photos/p16_x247_1024x572.jpg", alt: "Talmach earthmoving and construction equipment lineup", caption: "Earthmoving and construction fleet" },
+      { src: "/photos/p20_x353_420x409.jpg", alt: "Water bowser truck spraying a road", caption: "Water bowser in operation" },
+      { src: "/photos/p20_x354_430x414.jpg", alt: "Roller compacting a gravel road", caption: "Gravel road compaction" },
+      { src: "/photos_diagonal_cutouts/p05_x68_excavator_cutout_1129x1384.png", alt: "Excavator for earthmoving and excavation work", caption: "Excavator" },
+    ],
+  },
+  {
+    title: "Water & drainage",
+    photos: [
+      { src: "/photos/p12_x158_678x452.jpg", alt: "Large water pipe being installed in a trench", caption: "Water pipe installation" },
+      { src: "/photos/p20_x353_420x409.jpg", alt: "Water bowser truck spraying a road", caption: "Water bowser supporting site works" },
+      { src: "/photos/p12_x157_544x426.jpg", alt: "Stone-lined stormwater channel under construction", caption: "Stone-lined channel" },
+      { src: "/photos/p21_x452_762x909.jpg", alt: "Worker constructing a stone-lined drainage channel", caption: "Drainage channel construction" },
+      { src: "/photos/p21_x455_444x542.jpg", alt: "Worker finishing concrete in a drainage channel", caption: "Concrete channel works" },
+    ],
+  },
+  {
+    title: "Road construction",
+    photos: [
+      { src: "/photos/p20_x357_536x428.jpg", alt: "Crew paving a road with an asphalt paver", caption: "Asphalt paving" },
+      { src: "/photos/p12_x159_527x433.jpg", alt: "Newly surfaced road in a residential area", caption: "Completed road surfacing" },
+      { src: "/photos/p20_x351_607x871.jpg", alt: "Road with fresh centre markings", caption: "Road marking" },
+      { src: "/photos/p20_x352_780x1044.jpg", alt: "Road construction in progress", caption: "Road construction" },
+      { src: "/photos/p15_x245_765x427.jpg", alt: "Roller compacting a prepared road surface", caption: "Road compaction" },
+      { src: "/photos_diagonal_cutouts/p07_x122_2000x878.png", alt: "Road paving crew and asphalt paver", caption: "Paving crew" },
+      { src: "/photos_diagonal_cutouts/p23_x484_2000x687.png", alt: "Wide view of a road construction site", caption: "Roadworks" },
+    ],
+  },
+  {
+    title: "Stormwater drainage",
+    photos: [
+      { src: "/photos/p12_x157_544x426.jpg", alt: "Stone-lined stormwater channel under construction", caption: "Stone pitching" },
+      { src: "/photos/p21_x452_762x909.jpg", alt: "Worker constructing a stone-lined drainage channel", caption: "Channel construction" },
+      { src: "/photos/p21_x453_540x645.jpg", alt: "Close view of stonework in a drainage channel", caption: "Drain lining" },
+      { src: "/photos/p21_x454_433x536.jpg", alt: "Drainage works beside a road and homes", caption: "Roadside drainage" },
+      { src: "/photos/p21_x455_444x542.jpg", alt: "Worker finishing concrete in a drainage channel", caption: "Concrete drainage works" },
+      { src: "/photos/p21_x456_540x648.jpg", alt: "Excavated channel prepared for drainage works", caption: "Drainage channel" },
+    ],
+  },
+  {
+    title: "Building works",
+    photos: [
+      { src: "/photos/p13_x165_1024x630.jpg", alt: "Masons building brick structures on a construction site", caption: "Brick construction" },
+      { src: "/photos/p12_x160_547x439.jpg", alt: "Residential development and completed housing", caption: "Housing development" },
+    ],
+  },
+  {
+    title: "Land surveying",
+    photos: [
+      { src: "/photos/p13_x225_527x466.jpg", alt: "Surveyor using a total station to survey a site", caption: "Site surveying" },
+      { src: "/photos/p12_x160_547x439.jpg", alt: "Residential development and completed housing", caption: "Land development" },
+      { src: "/photos/p13_x164_739x780.jpg", alt: "Backhoe loader carrying out site preparation", caption: "Site preparation" },
+    ],
+  },
+  {
+    title: "Community & safety",
+    photos: [
+      { src: "/photos/p22_x462_675x451.jpg", alt: "Community members gathered at a service point", caption: "Community engagement" },
+      { src: "/photos/p22_x460_1080x532.png", alt: "Community health outreach event", caption: "Health outreach" },
+      { src: "/photos/p22_x463_675x451.jpg", alt: "Talmach site safety information displayed at a project", caption: "Site safety information" },
+    ],
+  },
+];
 
 function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -33,7 +114,7 @@ function Counter({ to, decimals = 0, suffix = "" }: { to: number; decimals?: num
 function Nav() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
-  const links = ["About", "Services", "Fleet", "Projects", "Team", "Contact"];
+  const links = ["About", "Group", "Services", "Fleet", "Projects", "Team", "Contact"];
   return (
     <header className="nav">
       <div className="wrap nav-in">
@@ -55,8 +136,11 @@ function Hero() {
   return (
     <section id="top" className="hero" ref={ref}>
       <motion.div className="hero-shape" style={{ y: shapeY }} />
+      <motion.img className="hero-machine" src="/photos_diagonal_cutouts/p05_x68_excavator_cutout_1129x1384.png"
+        alt="" aria-hidden="true" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.4 }} />
       <div className="wrap hero-in">
-        <motion.div style={{ y: textY }}>
+        <motion.div className="hero-copy" style={{ y: textY }}>
           <h1>
             {lines.map((l, i) => (
               <span className="mask" key={l}>
@@ -119,6 +203,31 @@ function About() {
   );
 }
 
+function BrandGroup() {
+  return (
+    <section id="group" className="light slim brand-group">
+      <div className="wrap">
+        <Reveal><h2>Our group</h2></Reveal>
+        <hr className="brand-heading-rule" />
+        <div className="brand-parent">
+          <img src="/brand-units/talmach-parent.png" alt="Talmach group" />
+        </div>
+        <div className="brand-separator" aria-hidden="true" />
+        <div className="brand-units">
+          {businessUnits.map((unit, i) => (
+            <motion.div key={unit.name} className={`brand-unit${unit.status ? " brand-unit-coming-soon" : ""}`} initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.06 }} whileHover={{ y: -4 }}>
+              <img src={unit.logo} alt={unit.name} loading="lazy" decoding="async" />
+              {unit.status && <span className="brand-coming-soon">{unit.status}</span>}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Services() {
   const [id, setId] = useState(services[0].id);
   const s = services.find((x) => x.id === id)!;
@@ -138,13 +247,21 @@ function Services() {
           <div className="tab-body">
             <AnimatePresence mode="wait">
               <motion.div key={s.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
-                <h3>{s.name}</h3>
-                <p>{s.blurb}</p>
-                <ul>
-                  {s.items.map((it, i) => (
-                    <motion.li key={it} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.05 * i }}>{it}</motion.li>
-                  ))}
-                </ul>
+                <div className="service-detail">
+                  <div className="service-copy">
+                    <h3>{s.name}</h3>
+                    <p>{s.blurb}</p>
+                    <ul>
+                      {s.items.map((it, i) => (
+                        <motion.li key={it} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.05 * i }}>{it}</motion.li>
+                      ))}
+                    </ul>
+                  </div>
+                  <figure className="service-visual">
+                    <img src={s.image} alt={s.imageAlt} loading="lazy" decoding="async" />
+                    <figcaption><span>On-site work</span><strong>{s.name}</strong></figcaption>
+                  </figure>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -177,6 +294,156 @@ function Fleet() {
         </div>
       </div>
     </section>
+  );
+}
+
+function GalleryModal({ collection, onClose, returnFocusRef }: {
+  collection: GalleryCollection;
+  onClose: () => void;
+  returnFocusRef: { readonly current: HTMLButtonElement | null };
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const photo = collection.photos[activeIndex];
+  const changePhoto = (offset: number) => {
+    setActiveIndex((index) => (index + offset + collection.photos.length) % collection.photos.length);
+  };
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      returnFocusRef.current?.focus();
+    };
+  }, [returnFocusRef]);
+
+  return (
+    <dialog ref={dialogRef} className="gallery-dialog" aria-labelledby="gallery-dialog-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") { event.preventDefault(); onClose(); }
+        if (event.key === "ArrowLeft") { event.preventDefault(); changePhoto(-1); }
+        if (event.key === "ArrowRight") { event.preventDefault(); changePhoto(1); }
+      }}>
+      <div className="gallery-dialog-content">
+        <div className="gallery-dialog-head">
+          <div>
+            <span>Project gallery</span>
+            <h2 id="gallery-dialog-title">{collection.title}</h2>
+          </div>
+          <button className="dialog-close" type="button" onClick={onClose} aria-label="Close gallery">×</button>
+        </div>
+        <div className="gallery-carousel">
+          <button className="gallery-nav" type="button" onClick={() => changePhoto(-1)}
+            aria-label="Previous photo">‹</button>
+          <figure className="gallery-photo">
+            <div className="gallery-photo-frame">
+              <motion.img key={photo.src} src={photo.src} alt={photo.alt}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }} />
+              <span className="gallery-count" aria-live="polite">
+                {activeIndex + 1} / {collection.photos.length}
+              </span>
+            </div>
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+          <button className="gallery-nav" type="button" onClick={() => changePhoto(1)}
+            aria-label="Next photo">›</button>
+        </div>
+        <div className="gallery-thumbnails" role="group" aria-label="Choose a gallery photo">
+          {collection.photos.map((item, index) => (
+            <button key={`${item.src}-${index}`} type="button" className="gallery-thumb"
+              aria-label={`Show photo ${index + 1}: ${item.caption}`}
+              aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>
+              <img src={item.src} alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function WorkGallery() {
+  const [activeGallery, setActiveGallery] = useState<GalleryCollection | null>(null);
+  const galleryTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  return (
+    <section className="work-gallery">
+      <div className="wrap">
+        <Reveal><h2>Built on the ground</h2></Reveal>
+        <div className="gallery-grid">
+          {workGalleries.map((collection, i) => {
+            const cover = collection.photos[0];
+            return (
+              <motion.div key={collection.title} className="gallery-card" initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }} whileHover={{ y: -5 }}>
+                <button className="gallery-trigger" type="button"
+                  aria-label={`View ${collection.title} photos (${collection.photos.length})`}
+                  onClick={(event) => {
+                    galleryTriggerRef.current = event.currentTarget;
+                    setActiveGallery(collection);
+                  }}>
+                  <figure>
+                    <div className="gallery-image">
+                      <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption>
+                      <span>Our work</span>
+                      <h3>{collection.title}</h3>
+                      <span className="gallery-open">{collection.photos.length} photos <span aria-hidden="true">→</span></span>
+                    </figcaption>
+                  </figure>
+                </button>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+      {activeGallery && (
+        <GalleryModal collection={activeGallery} onClose={() => setActiveGallery(null)}
+          returnFocusRef={galleryTriggerRef} />
+      )}
+    </section>
+  );
+}
+
+function ProfileModal({ profile, onClose, returnFocusRef }: {
+  profile: Profile;
+  onClose: () => void;
+  returnFocusRef: { readonly current: HTMLButtonElement | null };
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      returnFocusRef.current?.focus();
+    };
+  }, [returnFocusRef]);
+
+  return (
+    <dialog ref={dialogRef} className="profile-dialog" aria-labelledby="profile-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="profile-dialog-head">
+        <div className="avatar big" aria-hidden="true">{initials(profile.name)}</div>
+        <div>
+          <h2 id="profile-title">{profile.name}</h2>
+          <em>{profile.role}</em>
+        </div>
+        <button className="dialog-close" type="button" onClick={onClose} aria-label="Close profile">×</button>
+      </div>
+      <div className="profile-dialog-body">
+        {profile.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+    </dialog>
   );
 }
 
@@ -217,9 +484,12 @@ function Clients() {
       <div className="wrap">
         <Reveal><h2>Trusted by</h2></Reveal>
         <div className="clients">
-          {clients.map((c, i) => (
-            <motion.span key={c} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }} whileHover={{ scale: 1.06 }}>{c}</motion.span>
+          {clients.map((client, i) => (
+            <motion.div key={client.name} className="client-card" initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }} whileHover={{ y: -4 }}>
+              <img src={client.logo} alt={`${client.name} logo`} loading="lazy" decoding="async" />
+            </motion.div>
           ))}
         </div>
       </div>
@@ -228,30 +498,57 @@ function Clients() {
 }
 
 function Team() {
+  const [selectedProfile, setSelectedProfile] = useState<Profile | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const openProfile = (profile: Profile, event: React.MouseEvent<HTMLButtonElement>) => {
+    openerRef.current = event.currentTarget;
+    setSelectedProfile(profile);
+  };
+
   return (
     <section id="team">
       <div className="wrap">
         <Reveal><h2>The people behind the machines</h2></Reveal>
+        <h3 className="team-subhead">Executive leadership</h3>
         <div className="leaders">
           {leaders.map((l) => (
             <Reveal key={l.name} className="leader">
-              <div className="avatar big">{initials(l.name)}</div>
-              <div><h3>{l.name}</h3><em>{l.role}</em><p>{l.bio}</p></div>
+              <button type="button" className="profile-trigger" onClick={(event) => openProfile(l, event)}>
+                <div className="avatar big" aria-hidden="true">{initials(l.name)}</div>
+                <div><h3>{l.name}</h3><em>{l.role}</em><p>{l.bio}</p><span className="profile-link">View full profile <span aria-hidden="true">→</span></span></div>
+              </button>
             </Reveal>
           ))}
         </div>
-        <div className="team">
-          {team.map((t) => (
-            <motion.div key={t.name} className="member" whileHover={{ y: -4, backgroundColor: "#ffd22e", color: "#000" }}>
+        <h3 className="team-subhead">Production management</h3>
+        <div className="team production-team">
+          {productionManagement.map((t) => (
+            <motion.button key={t.name} type="button" className="member profile-trigger" onClick={(event) => openProfile(t, event)}
+              whileHover={{ y: -4, backgroundColor: "#ffd22e", color: "#000" }}>
               <div className="avatar">{initials(t.name)}</div>
-              <div><b>{t.name}</b><span>{t.role}</span></div>
-            </motion.div>
+              <div><b>{t.name}</b><span>{t.role}</span><span className="profile-link">View full profile <span aria-hidden="true">→</span></span></div>
+            </motion.button>
+          ))}
+        </div>
+        <h3 className="team-subhead supporting-heading">Supporting management</h3>
+        <div className="team support-team">
+          {supportingManagement.map((t) => (
+            <motion.button key={t.name} type="button" className="member profile-trigger" onClick={(event) => openProfile(t, event)}
+              whileHover={{ y: -4, backgroundColor: "#ffd22e", color: "#000" }}>
+              <div className="avatar">{initials(t.name)}</div>
+              <div>
+                <b>{t.name}</b><span>{t.role}</span>
+                <span className="support-bio">{t.bio}</span>
+                <span className="profile-link">View full profile <span aria-hidden="true">→</span></span>
+              </div>
+            </motion.button>
           ))}
         </div>
         <div className="values">
           {values.map(([t, d]) => <Reveal key={t} className="value"><h3>{t}</h3><p>{d}</p></Reveal>)}
         </div>
       </div>
+      {selectedProfile && <ProfileModal profile={selectedProfile} onClose={() => setSelectedProfile(null)} returnFocusRef={openerRef} />}
     </section>
   );
 }
@@ -291,7 +588,7 @@ function Contact() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <Nav /><Hero /><Marquee /><About /><Services /><Fleet /><Projects /><Clients /><Team /><Contact />
+      <Nav /><Hero /><Marquee /><About /><BrandGroup /><Services /><Fleet /><WorkGallery /><Projects /><Clients /><Team /><Contact />
       <footer><div className="wrap">© {new Date().getFullYear()} Talmach Earthmoving and Plant Hire (Pvt) Ltd. Highlands, Zimbabwe.</div></footer>
     </MotionConfig>
   );

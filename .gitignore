@@ -1,0 +1,13 @@
+.env
+node_modules/
+dist/
+target/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+uploads/
+screenshots/
+.idea/
+.vscode/
+*.log

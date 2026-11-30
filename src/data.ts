@@ -13,16 +13,22 @@ export const stats = [
 
 export const services = [
   { id: "roads", name: "Roads", blurb: "From bulk earthworks to the final road marking, we build the whole road.",
+    image: "/photos/p12_x159_527x433.jpg", imageAlt: "Newly surfaced road in a residential area",
     items: ["Earthworks", "Gravel bases", "Tack and seal surfacing", "Asphalt surfacing", "Road markings", "Kerb stones", "Road signage"] },
   { id: "storm", name: "Stormwater drainage", blurb: "Drainage that keeps roads and housing stands dry.",
+    image: "/photos/p12_x157_544x426.jpg", imageAlt: "Stone-lined stormwater drainage channel under construction",
     items: ["Concrete lined trapezoidal drains", "Stone pitching", "Culverts", "Headwalls", "Ditch and mitre drains", "Gabions", "Catchpits", "Junction boxes"] },
   { id: "water", name: "Water and sanitation", blurb: "Reticulation, treatment and storage for councils, mines and NGOs.",
+    image: "/photos/p12_x158_678x452.jpg", imageAlt: "Water pipe being installed in a trench",
     items: ["Water reticulation", "Sewer reticulation", "Trunk sewers", "Bulk water lines", "Water treatment plants", "Sewer treatment plants", "Reservoirs", "Dams, canals and irrigation"] },
   { id: "build", name: "Building works", blurb: "Single and multi-storey buildings, built to the architect's standard.",
+    image: "/photos/p13_x165_1024x630.jpg", imageAlt: "Masons building brick structures on a construction site",
     items: ["Industrial buildings", "Banks", "Office parks", "Shopping malls", "Churches", "Residential estates"] },
   { id: "infra", name: "Infrastructure support", blurb: "Survey and support works for utilities and telecoms.",
+    image: "/photos/p13_x225_527x466.jpg", imageAlt: "Surveyor using a total station to survey a site",
     items: ["Land and engineering surveys", "Support designs", "Substations", "Base stations", "Fibre optic works"] },
   { id: "maint", name: "Maintenance works", blurb: "Keeping existing roads and buildings in service.",
+    image: "/photos/p15_x245_765x427.jpg", imageAlt: "Road roller compacting a prepared road surface",
     items: ["Road rehabilitation", "Pothole patching", "Painting", "Roof repairs", "Renovations"] },
 ];
 
@@ -50,19 +56,126 @@ export const projects: Project[] = [
   { name: "Turnbury Property Developers works", client: "Turnbury Property Developers", value: 6000, year: 2020, status: "Completed" },
 ];
 
-export const clients = ["Econet Wireless", "Aggreko", "Nyaradzo Group", "Zinara", "Masimba", "Zimtile", "Zimplats", "Puma Energy", "Sakunda", "NOIC"];
-
-export const leaders = [
-  { name: "Robert Cloete", role: "Chief Executive Officer", bio: "40 years in civil infrastructure and real estate development: roads, stormwater, sanitation and wastewater management." },
-  { name: "Tatenda Machangu", role: "Managing Director", bio: "Over 12 years in project management, housing, public-private partnerships, water and sanitation, and health and safety." },
+export const clients = [
+  { name: "Econet Wireless", logo: "/econet.jpg" },
+  { name: "Aggreko", logo: "/aggreko.png" },
+  { name: "Nyaradzo Group", logo: "/nyaradzo.jpg" },
+  { name: "Zinara", logo: "/zinara.png" },
+  { name: "Masimba", logo: "/masimba.png" },
+  { name: "Zimtile", logo: "/zimtile.png" },
+  { name: "Zimplats", logo: "/zimplats.jpg" },
+  { name: "Puma Energy", logo: "/Puma_ernegy.png" },
+  { name: "Sakunda", logo: "/sakunda.png" },
+  { name: "NOIC", logo: "/noic.png" },
+  { name: "City Council", logo: "/city-council.png" },
+  { name: "Coat of Arms", logo: "/coat-of-arms.png" },
 ];
 
-export const team = [
-  { name: "Farai Chipfakacha", role: "Civil engineering" }, { name: "Bothwell Nzuwa", role: "Commercial management" },
-  { name: "Pauline Chakona", role: "Land surveying" }, { name: "Donald Mutoti", role: "Senior foreman" },
-  { name: "Believe Mudzanire", role: "Finance and administration" }, { name: "Henry Malanga", role: "Procurement" },
-  { name: "Zanele Ndlovu", role: "Sales" }, { name: "Liberty Chirunga", role: "Human resources" },
-  { name: "Tatenda Madoya", role: "Safety, health and environment" }, { name: "Stanley Gurajena", role: "Plant" },
+export type Profile = { name: string; role: string; bio: string; details: string[] };
+
+export const leaders: Profile[] = [
+  {
+    name: "Robert Cloete", role: "Chief Executive Officer",
+    bio: "40 years in civil infrastructure and real estate development, spanning roads, stormwater, sanitation and wastewater management.",
+    details: [
+      "Robert Cloete brings 40 years of experience in civil infrastructure and real estate development.",
+      "His work covers roads, stormwater, sanitation and wastewater management, with a focus on sustainable practices and strategic planning for water and sanitation infrastructure.",
+    ],
+  },
+  {
+    name: "Tatenda Machangu", role: "Managing Director",
+    bio: "Over 12 years in project management, housing, public-private partnerships, water and sanitation, and health and safety.",
+    details: [
+      "Tatenda Machangu has over 12 years of experience across project management, construction and community development.",
+      "His areas of work include housing, public-private partnerships, water and sanitation, waste management, and health and safety. He leads multicultural, multidisciplinary teams.",
+    ],
+  },
+];
+
+export const productionManagement: Profile[] = [
+  {
+    name: "Farai Chipfakacha", role: "Civil engineering",
+    bio: "Construction and quality-management experience across civil, structural and infrastructure projects.",
+    details: [
+      "Farai Chipfakacha's experience includes construction and quality management on civil and structural projects.",
+      "His infrastructure work includes bridges, dams, roads, water and sewer systems, and irrigation.",
+    ],
+  },
+  {
+    name: "Bothwell Nzuwa", role: "Commercial management",
+    bio: "Over 10 years in commercial management, quantity surveying, cost management, procurement and financial reporting.",
+    details: [
+      "Bothwell Nzuwa has over 10 years of experience in commercial management and quantity surveying.",
+      "His expertise includes cost management, procurement and financial reporting across construction projects.",
+    ],
+  },
+  {
+    name: "Pauline Chakona", role: "Land surveying",
+    bio: "Over 10 years in construction and mining, using advanced surveying technology on project surveys.",
+    details: [
+      "Pauline Chakona has over 10 years of experience in the construction and mining industries.",
+      "She applies advanced surveying technology to project surveying.",
+    ],
+  },
+  {
+    name: "Donald Mutoti", role: "Senior foreman",
+    bio: "More than 30 years on roads, tailings dams, drainage, bridges, water and sewer systems, mine platforms and building projects.",
+    details: [
+      "Donald Mutoti has more than 30 years of experience in construction and civil works.",
+      "His project experience includes roads, tailings dams, drainage, bridges, dams, water and sewer systems, mine platforms and building projects.",
+    ],
+  },
+];
+
+export const supportingManagement: Profile[] = [
+  {
+    name: "Believe Mudzanire", role: "Finance and Administration",
+    bio: "Qualified chartered accountant with finance executive experience and more than 10 years of experience.",
+    details: [
+      "Believe Mudzanire is a qualified chartered accountant with finance executive experience.",
+      "Previous experience includes Broadhaven, Borrowdale Valley Estates and Ernst & Young, with more than 10 years of experience.",
+    ],
+  },
+  {
+    name: "Henry Malanga", role: "Procurement",
+    bio: "18 years of procurement and logistics experience, with extensive knowledge of construction.",
+    details: [
+      "Henry Malanga has 18 years of procurement and logistics experience, with extensive knowledge of construction.",
+      "Previous employers include R. Davies, Innscor Africa and Zimsun.",
+    ],
+  },
+  {
+    name: "Zanele Ndlovu", role: "Sales",
+    bio: "Qualified Sales Officer from NUST with five years of property sales and client-service experience.",
+    details: [
+      "Zanele Ndlovu is a qualified Sales Officer from NUST with five years of property sales experience and knowledge of client service management.",
+      "Previous experience includes Southlands Regional and Talmach Properties.",
+    ],
+  },
+  {
+    name: "Liberty Chirunga", role: "Human Resources",
+    bio: "BSc (Honours) in Human Resources Management from GZU, with nine years of construction experience.",
+    details: [
+      "Liberty Chirunga holds a BSc (Honours) in Human Resources Management from GZU.",
+      "The profile lists nine years of construction experience at Tencraft Construction, R. Davis and Talmach Civils.",
+    ],
+  },
+  {
+    name: "Tatenda Madoya", role: "Safety, Health and Environment",
+    bio: "Qualified SHEQ officer with a BSc in Geography and Environmental Science and five years of experience.",
+    details: [
+      "Tatenda Madoya is a qualified SHEQ officer with a BSc in Geography and Environmental Science from GZU.",
+      "Five years of experience is listed across Talmach Civils, Fossil Contracting, Ventus Contracting and Tortech Contracting.",
+    ],
+  },
+  {
+    name: "Stanley Gurajena", role: "Plant",
+    bio: "Experienced plant officer with a heavy mobile equipment background.",
+    details: [
+      "Stanley Gurajena is an experienced plant officer with a heavy mobile equipment background.",
+      "Experience includes Masimba Construction and Talmach Earthmoving and Plant Hire.",
+    ],
+  },
 ];
 
 export const values = [
